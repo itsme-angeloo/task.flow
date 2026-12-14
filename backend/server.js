@@ -1,13 +1,11 @@
 const express = require("express");
-const app = express()
-
 const taskRouter = require("./routes/task.route")
 const db = require("./db");
 
+const app = express()
 app.use(express.json())
 
 app.set("json spaces", 2);
-
 app.use('/api', taskRouter);
 
 app.listen(3000, () => {

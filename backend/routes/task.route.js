@@ -66,13 +66,6 @@ router.get('/tasks', (req, res) => {
     res.status(200).json(data);
 })
 
-function getAllTask(){
-    const allTask = db.prepare(`SELECT * FROM tasks`).all();
-
-    return allTask;
-}
-
-
 function validateTaskData(data){
     const rawTitle = data?.title;
     const title = rawTitle.trim();
@@ -121,6 +114,12 @@ function createTask(title, description, priority, status, due_date){
     const row = db.prepare("INSERT INTO tasks (title, description, priority, status, due_date) VALUES (?, ?, ?, ?, ?) RETURNING *").get(title, description, priority, status, due_date);
 
     return row;
+}
+
+function getAllTask(){
+    const allTask = db.prepare(`SELECT * FROM tasks`).all();
+
+    return allTask;
 }
 
 module.exports = router;
