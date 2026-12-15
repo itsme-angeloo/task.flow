@@ -9,33 +9,8 @@ export default function TaskTable(){
         getAllTask().then(setTasks).catch(console.error);
     }, []);
 
-    /*const taskss = [
-        {
-            "id": 1,
-            "title": "Finish API validation",
-            "description": "Test POST endpoint with curl Test POST endpoint with curlTest POST endpoint with curl Test POST endpoint with curl",
-            "priority": "high",
-            "status": "pending",
-            "due_date": "2026-12-20",
-            "completed_at": null,
-            "created_at": "2026-12-14 03:39:31",
-            "updated_at": "2026-12-14 03:39:31"
-        },
-        {
-            "id": 2,
-            "title": "Finish API validation 2",
-            "description": "Test POST endpoint with curl",
-            "priority": "high",
-            "status": "pending",
-            "due_date": "2026-12-20",
-            "completed_at": null,
-            "created_at": "2026-12-14 03:49:06",
-            "updated_at": "2026-12-14 03:49:06"
-        }
-    ];*/
-
     return (
-        <table className="w-full h-auto border-collapse p-4 text-[#C4BFBB] border border-[#454242]">
+        <table className="w-full h-auto table-fixed border-collapse p-4 text-[#C4BFBB]">
             <thead className="bg-[#454242] rounded-t-xl">
                 <tr className="p-2 text-left rounded-t-xl">
                     <th className="w-[5%] p-2">ID</th>
@@ -44,19 +19,19 @@ export default function TaskTable(){
                     <th className="w-[10%] p-2">Status</th>
                     <th className="w-[20%] p-2">Description</th>
                     <th className="w-[10%] p-2">Due Date</th>
-                    <th className="w-[10%] p-2">Date Created</th>
-                    <th className="w-[10%] p-2">Last Updated</th>
+                    <th className="w-[10%] p-2 whitespace-nowrap">Date Created</th>
+                    <th className="w-[10%] p-2 whitespace-nowrap">Last Updated</th>
                     <th className="w-[10%] p-2">Date Completed</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody className=''>
                 {
                     tasks.length === 0 ? (
-                        <tr className="text-left p-2 border border-[#454242]">
-                            <td>No tasks yet.</td>
+                        <tr className="text-center border border-[#454242]">
+                            <td colSpan={9} className="p-4">No tasks yet.</td>
                         </tr>) :
                     tasks.map((task) => (
-                        <tr key={task.id} className="text-left p-2 border border-[#454242]">
+                        <tr key={task.id} className="text-left p-2 odd:bg-[#383737] even:bg-[#302E2E] hover:bg-[#70B8D9] hover:text-white">
                             <td className="overflow-hidden p-2">{task.id}</td>
                             <td className="overflow-hidden p-2">{task.title}</td>
                             <td className="overflow-hidden p-2">{task.priority}</td>

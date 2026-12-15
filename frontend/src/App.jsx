@@ -37,8 +37,8 @@ export default function App() {
     <div className="w-full h-screen bg-[#232222] flex flex-row overflow-hidden">
       <IconRail activePage={activePage} onSelectPage={setActivePage}/>
 
-      { activePage === 'dashboard' && <Dashboard/>}
-      { activePage === 'tasks' && <TaskPage/>}
+      { activePage === 'dashboard' && <Dashboard />}
+      { activePage === 'tasks' && <TaskPage />}
     </div>
   )
 }
