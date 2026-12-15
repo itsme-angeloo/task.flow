@@ -72,7 +72,7 @@ function validateTaskData(data){
     const description = data?.description === undefined ? null : data?.description;
     const priority = data?.priority;
     const status = data?.status;
-    const due_date = data?.due_date;
+    const due_date = data?.due_date === undefined ? null : data?.due_date;
 
     if(title === undefined){
         return `Title must not be empty or undefined!`;
