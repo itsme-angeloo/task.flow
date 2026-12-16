@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { createTask } from '../api/taskApi.jsx'
+import { createTask, getAllTask } from '../api/taskApi.jsx'
 
 export default function CreateTaskForm({ onTaskCreated }){  
     const [ title, setTitle ] = useState('');
@@ -19,15 +19,11 @@ export default function CreateTaskForm({ onTaskCreated }){
         try{
             const newTask = await createTask({title, description, priority, status, dueDate})
             onTaskCreated(newTask);
-            setTitle('');
-            setPriority('');
-            setStatus('pending');
-            setDueDate('');
-            setDescription('');
+            clearAllField();
 
             setSuccess('Task created successfully!')
 
-            setInterval(() => {
+            setTimeout(() => {
                 setSuccess('')
             }, 2000)
         }catch(e){
@@ -35,6 +31,14 @@ export default function CreateTaskForm({ onTaskCreated }){
         }finally{
             setIsSaving(false);
         }
+    }
+
+    function clearAllField(){
+        setTitle('');
+        setPriority('');
+        setStatus('pending');
+        setDueDate('');
+        setDescription('');
     }
 
     return (
@@ -71,7 +75,7 @@ export default function CreateTaskForm({ onTaskCreated }){
                 <textarea value={description} name="task-description" id="task-description" className="w-full h-50 p-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9] resize-none" onChange={(e) => setDescription(e.target.value)}></textarea>
             </section>
             <section className="w-full h-auto p-2 flex flex-row gap-4 justify-end items-end">
-                <button type="button" className="text-[#F5F2EF] bg-transparent px-6 py-2  border border-[#494545] rounded-md hover:cursor-pointer hover:bg-[#514E4E]">Clear all</button>
+                <button onClick={() => clearAllField()} type="button" className="text-[#F5F2EF] bg-transparent px-6 py-2  border border-[#494545] rounded-md hover:cursor-pointer hover:bg-[#514E4E]">Clear all</button>
                 <button type="submit" disabled={isSaving} className="text-[#F5F2EF] bg-[#70B8D9] px-6 py-2 rounded-md hover:cursor-pointer hover:bg-[#8AC9E5]">
                     {
                         isSaving ? 'Saving...' : 'Create'
