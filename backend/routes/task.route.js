@@ -66,6 +66,46 @@ router.get('/tasks', (req, res) => {
     res.status(200).json(data);
 })
 
+router.get('/tasks/:id', (req, res) => {
+    const rawId = req.params.id;
+    const id = Number(rawId);
+
+    if(!Number.isInteger(id) || id <= 0){
+        return res.status(400).json({error: `Invalid task ID`});
+    }
+
+    const taskData = getTask(id)
+
+    if(!taskData){
+        return res.status(404).json({error: `Task not found`});
+    }
+
+    res.status(200).json(taskData)
+});
+
+router.delete('/tasks/:id', (req, res) => {
+    const rawId = req.params.id;
+    const id = Number(rawId);
+
+    if(!Number.isInteger(id) || id <= 0){
+        return res.status(400).json({error: `Invalid task ID`})
+    }
+
+    try{
+        const info = deleteTask(id);
+
+        if(info.changes > 0){
+            return res.status(404).json({error: `Task not found`});
+        }
+
+        return res.sendStatus(204);
+
+    }catch(err){
+        return res.status(500).json({error: err.message})
+    }
+
+});
+
 function validateTaskData(data){
     const rawTitle = data?.title;
     const title = rawTitle.trim();
@@ -120,6 +160,16 @@ function getAllTask(){
     const allTask = db.prepare(`SELECT * FROM tasks`).all();
 
     return allTask;
+}
+
+function getTask(id){
+    const row = db.prepare(`SELECT * FROM tasks WHERE id = ?`).get(id)
+
+    return row;
+}
+
+function deleteTask(id){
+    return db.prepare(`DELETE FROM tasks WHERE ID = ?`).run(id);
 }
 
 module.exports = router;
