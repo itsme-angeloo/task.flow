@@ -9,7 +9,8 @@ export default function TaskTable(){
 
     const totalPages = Math.ceil(tasks.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentTasks = tasks.slice(startIndex, startIndex + itemsPerPage);
+    const rTasks = [...tasks].reverse();
+    const currentTasks = rTasks.slice(startIndex, startIndex + itemsPerPage);
 
     useEffect(() => {
         getAllTask().then(setTasks).catch(console.error);
@@ -40,10 +41,10 @@ export default function TaskTable(){
                         currentTasks.map((task) => (
                             <tr key={task.id} className="text-left p-2 odd:bg-[#383737] even:bg-[#302E2E] hover:bg-[#70B8D9] hover:text-white">
                                 <td className="h-13 px-2">{task.id}</td>
-                                <td className="h-13 px-2">{task.title}</td>
+                                <td className="h-13 px-2 truncate">{task.title}</td>
                                 <td className="h-13 px-2">{task.priority}</td>
                                 <td className="text-[#70B8D9] h-13 px-2">{task.status}</td>
-                                <td className="h-13 px-2">{task.description}</td>
+                                <td className="h-13 px-2 truncate">{task.description}</td>
                                 <td className="h-13 px-2">{task.due_date === 'null' ? 'Not set' : task.due_date}</td>
                                 <td className="h-13 px-2 truncate">{task.created_at}</td>
                                 <td className="h-13 px-2 truncate">{task.updated_at}</td>

@@ -33,3 +33,28 @@ export async function createTask(taskData){
     }
 
 }
+
+export async function getTask(taskId){
+    const res = await fetch(`${BASE_URL}/${taskId}`, {
+        method: 'GET'
+    })
+
+    if(!res.ok) throw new Error(`Failed to load task`)
+
+    return res.json();
+}
+
+export async function deleteTask(taskId){
+    try{    
+        const res = await fetch(`${BASE_URL}/${taskId}`, {
+            method: 'DELETE'
+        })
+
+        if(!res.ok) throw new Error(`Delete task failed (${res.status})`)
+        
+        return true;
+    }catch(err){
+        console.log(err.message);
+        return false;
+    }
+}
