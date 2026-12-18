@@ -36,7 +36,8 @@ export default function TaskPage(){
     return (
         <div className="w-[94%] h-screen pt-4 pr-4 pb-4 flex flex-row gap-4">
             <Navbar tasks={tasks} onTaskDeleted={handleTaskDeleted} onDeleteFailed={handleDeleteFailed} activeTaskPage={activeTaskPage} onSelectPage={setActiveTaskPage} onSelectTask={setViewTaskID}/>
-            <main className="w-[80%] h-full bg-[#383737] rounded-xl p-6">
+            <main className="w-[80%] h-full bg-[#383737] rounded-xl p-6 flex flex-row justify-center items-center">
+                { activeTaskPage === '' && <p className='text-[#F5F2EF]'>Create or select a new task</p>}
                 { activeTaskPage === 'create-task' && <CreateTaskForm onTaskCreated={handleTaskCreated}/> }
                 { activeTaskPage === 'view-task' && <ViewTask viewTaskId={viewTaskId} viewTask={viewTask}/> }
             </main>
