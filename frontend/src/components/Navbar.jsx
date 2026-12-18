@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import {getAllTask, deleteTask} from '../api/taskApi.jsx'
 import {StickyNote, EllipsisVertical, ArrowDownWideNarrow} from 'lucide-react';
 
-export default function Navbar({ tasks, onTaskDeleted, onDeleteFailed, activeTaskPage, onSelectPage }){
+export default function Navbar({ tasks, onTaskDeleted, onDeleteFailed, activeTaskPage, onSelectPage, onSelectTask }){
 
     //const [tasks, setTasks] = useState([]);
     const [numberOfTasks, setNumberOfTasks] = useState(20)
@@ -43,7 +43,7 @@ export default function Navbar({ tasks, onTaskDeleted, onDeleteFailed, activeTas
                 {
                     //visibleTasks.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
                     visibleTasks.map((task) => (
-                        <div key={task.id} className="w-full h-10 px-2 py-1 text-left text-[#F5F2EF] text-sm flex flex-row items-center gap-2 hover:bg-[#232222] rounded-sm">
+                        <div onClick={() => {onSelectPage('view-task'); onSelectTask(task.id)}} key={task.id} className="w-full h-10 px-2 py-1 text-left text-[#F5F2EF] text-sm flex flex-row items-center gap-2 hover:bg-[#232222] rounded-sm">
                             <div className='w-[90%] flex flex-row items-center gap-2'>
                                 <StickyNote className="w-4 text-[#F5F2EF]" />
                                 <p className='w-[95%] text-nowrap overflow-hidden truncate'>{task.title}</p>

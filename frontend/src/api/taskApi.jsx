@@ -35,13 +35,17 @@ export async function createTask(taskData){
 }
 
 export async function getTask(taskId){
-    const res = await fetch(`${BASE_URL}/${taskId}`, {
-        method: 'GET'
-    })
+    try{
+        const res = await fetch(`${BASE_URL}/${taskId}`, {
+            method: 'GET'
+        })
 
-    if(!res.ok) throw new Error(`Failed to load task`)
+        if(!res.ok) throw new Error(`Failed to load task`)
 
-    return res.json();
+        return res.json();
+    }catch(err){
+        console.log(err.message);
+    }    
 }
 
 export async function deleteTask(taskId){
