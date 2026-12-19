@@ -41,6 +41,57 @@ const allowedStatus = ["pending", "completed"];
 
 */
 
+router.patch('/tasks/:id', (req, res) => {
+    const id = Number(req.params.id);
+    if(!Number.isInteger(id) ||id <= 0){
+        return res.status(400).json({error: `Invalid task ID`});
+    }
+
+    try{
+        const result = updateTask(id, req.body ?? {});
+
+        if(result.changes === 0){
+            return res.status(404).json({error: `Task not found or invalid fields provided`});
+        }
+
+        const updated = getTask(id);
+
+        return res.status(200).json(updated);
+
+    }catch(err){
+        if(String(err.message).includes(`CHECK constraint fields`)){
+            return res.status(400).json({error: err.message});
+        }
+
+        return res.status(500).json({error: `Internal Server Error ${err.message}`});
+    }
+
+});
+
+const ALLOWED_FIELDS = ['title', 'description', 'status', 'priority', 'due_date'];
+
+function updateTask(id, body){
+    const updates = [];
+    const values = [];
+
+    for (const field of ALLOWED_FIELDS){
+        if(body[field] !== undefined){
+            updates.push(`${field} = ?`);
+            values.push(body[field]);
+        }
+    } 
+
+    if(updates.length === 0){
+        return {changes: 0};
+    }
+
+    updates.push(`updated_at= datetime('now')`);
+    values.push(id);
+
+    return db.prepare(`UPDATE tasks SET ${updates.join(', ')} WHERE id = ?`).run(...values);
+}
+
+
 router.post('/tasks', (req, res) => {
     const rawTitle = req.body?.title;
     const title = rawTitle.trim();
