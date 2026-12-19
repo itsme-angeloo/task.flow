@@ -62,3 +62,18 @@ export async function deleteTask(taskId){
         return false;
     }
 }
+
+export async function updateTask(id, taskData){
+    const res = await fetch(`${BASE_URL}/${id}`, {
+        method: 'PATCH',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(taskData)
+    })
+
+    const data = await res.json().catch(() => ({}));
+
+    if(!res.ok) throw new Error(data?.error || `Failed to update task(${res.status})`);
+
+    return data;
+
+}

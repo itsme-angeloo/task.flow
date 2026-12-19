@@ -8,6 +8,7 @@ export default function ViewTask({ viewTaskId, viewTask }){
 
     return (
         <form className='w-full h-full text-[#F5F2EF] flex flex-col gap-4'>
+            <h1 className="text-[#F5F2EF] text-[30px] font-bold">View Task</h1>
             <div className='w-full h-auto p-4 grid grid-cols-4 gap-4'>
                 <div className='flex flex-col gap-2'>
                     <label htmlFor="id" className="text-sm">ID</label>
@@ -27,7 +28,7 @@ export default function ViewTask({ viewTaskId, viewTask }){
                 </div>
                 <div className='flex flex-col gap-2'>
                     <label htmlFor="completed_at" className="text-sm">Date Completed</label>
-                    <input type="text" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.completed_at}/>
+                    <input type="text" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.completed_at === null ? '' : viewTask.completed_at}/>
                 </div>
                 <div className='flex flex-col gap-2'>
                     <label htmlFor="created_at" className="text-sm">Date Created</label>
