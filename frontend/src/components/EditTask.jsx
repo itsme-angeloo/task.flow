@@ -63,16 +63,16 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
     return(
         <form onSubmit={handleSave} className='w-full h-full text-[#F5F2EF] flex flex-col gap-4'>
             <h1 className="text-[#F5F2EF] text-[30px] font-bold">Edit Task</h1>
-            <div className='w-full h-auto p-4 grid grid-cols-4 gap-4'>
-                <div className='flex flex-col gap-2'>
+            <div className='w-full h-auto text-sm p-4 grid grid-cols-4 gap-4'>
+                <div className='flex flex-col gap-1'>
                     <label htmlFor="id" className="text-sm">ID</label>
                     <input type="text" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.id}/>
                 </div>
-                <div className='flex flex-col gap-2'>
+                <div className='flex flex-col gap-1'>
                     <label htmlFor="title" className="text-sm">Title</label>
                     <input type="text" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" value={title} onChange={(e) => setTitle(e.target.value)}/>
                 </div>
-                <div className='flex flex-col gap-2'>
+                <div className='flex flex-col gap-1'>
                     <label htmlFor="priority" className="text-sm">Priority</label>
                     <select className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" defaultValue={priority} onChange={(e) => setPriority(e.target.value)}>
                         <option value="low">Low</option>
@@ -80,31 +80,31 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
                         <option value="high">High</option>
                     </select>
                 </div>
-                <div className='flex flex-col gap-2'>
+                <div className='flex flex-col gap-1'>
                     <label htmlFor="status" className="text-sm">Status</label>
                     <select className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" defaultValue={status} onChange={(e) => setStatus(e.target.value)}>
                         <option value="low">Pending</option>
                         <option value="medium">Completed</option>
                     </select>
                 </div>
-                <div className='flex flex-col gap-2'>
-                    <label htmlFor="completed_at" className="text-sm">Date Completed</label>
-                    <input type="date" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.completed_at === null ? '' : viewTask.completed}/>
-                </div>
-                <div className='flex flex-col gap-2'>
-                    <label htmlFor="created_at" className="text-sm">Date Created</label>
-                    <input type="date" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.created_at}/>
-                </div>
-                <div className='flex flex-col gap-2'>
-                    <label htmlFor="updated_at" className="text-sm">Date Updated</label>
-                    <input type="date" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.updated_at}/>
-                </div>
-                <div className='flex flex-col gap-2'>
+                <div className='flex flex-col gap-1'>
                     <label htmlFor="due_date" className="text-sm">Due Date</label>
                     <input type="date" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" value={dueDate == 'null' ? '' : dueDate} onChange={(e) => setDueDate(e.target.value)}/>
                 </div>
+                <div className='flex flex-col gap-1'>
+                    <label htmlFor="completed_at" className="text-sm">Date Completed</label>
+                    <input type="date" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.completed_at === null ? '' : viewTask.completed}/>
+                </div>
+                <div className='flex flex-col gap-1'>
+                    <label htmlFor="created_at" className="text-sm">Date Created</label>
+                    <input type="date" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.created_at}/>
+                </div>
+                <div className='flex flex-col gap-1'>
+                    <label htmlFor="updated_at" className="text-sm">Date Updated</label>
+                    <input type="date" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" disabled value={viewTask.updated_at}/>
+                </div>
             </div>
-            <div className='flex flex-col gap-2 p-4'>
+            <div className='text-sm flex flex-col gap-1 p-4'>
                 <label htmlFor="description" className="text-sm">Description</label>
                 <textarea name="description" id="description" className="w-full h-50 p-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9] resize-none" value={description} onChange={(e) => setDescription(e.target.value)}></textarea>
             </div>

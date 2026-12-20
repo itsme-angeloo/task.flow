@@ -51,7 +51,7 @@ export default function CreateTaskForm({ onTaskCreated }){
                 </div>
                 <div className="flex flex-col gap-2">
                     <label htmlFor="task-priority" className="text-sm">Priority</label>
-                    <select value={priority} name="task-priority" id="task-priority" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" onChange={(e) => setPriority(e.target.value)}>
+                    <select defaultValue={priority} name="task-priority" id="task-priority" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" onChange={(e) => setPriority(e.target.value)}>
                         <option value="" disabled>Select an option</option>
                         <option value="low">Low</option>
                         <option value="medium">Medium</option>
@@ -60,7 +60,7 @@ export default function CreateTaskForm({ onTaskCreated }){
                 </div>
                 <div className="flex flex-col gap-2">
                     <label htmlFor="task-status" className="text-sm">Status</label>
-                    <select value={status} name="task-status" id="task-status" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" defaultValue={"pending"} onChange={(e) => setStatus(e.target.value)}>
+                    <select defaultValue={status} name="task-status" id="task-status" className="w-full h-10 px-3 bg-[#302E2E] text-[#F5F2EF] border border-[#494545] rounded-md hover:border-[#66615F] focus:border-[#70B8D9]" onChange={(e) => setStatus(e.target.value)}>
                         <option value="pending">Pending</option>
                         <option value="completed">Completed</option>
                     </select>

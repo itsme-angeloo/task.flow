@@ -5,16 +5,15 @@ import ViewTask from '../components/ViewTask.jsx';
 import EditTask from '../components/EditTask.jsx';
 import { createTask, getAllTask, getTask } from '../api/taskApi.jsx'
 
-export default function TaskPage(){
-    const [ activeTaskPage, setActiveTaskPage ] = useState('');
+export default function TaskPage({subPage}){
+    const [ activeTaskPage, setActiveTaskPage ] = useState(subPage);
     const [ tasks, setTasks ] = useState([]);
     const [ selectedTask, setSelectedTask ] = useState(null);
     const [ viewTask, setViewTask ] = useState(null);
-    //const [ editTaskId, setEditTaskId ] = useState(null);
 
     useEffect(() => {
         getAllTask().then(setTasks).catch(console.error);
-    }, [])
+    }, []);
 
     useEffect(() => {
         if (!selectedTask) return;
@@ -24,8 +23,6 @@ export default function TaskPage(){
                 console.log('getTask returned:', data); 
                 setViewTask(data);
             }).catch(console.error);
-
-            console.log(activeTaskPage)
         }
 
         if(activeTaskPage === 'view-task'){
@@ -33,8 +30,6 @@ export default function TaskPage(){
                 console.log('getTask returned:', data); 
                 setViewTask(data)
             }).catch(console.error);
-
-            console.log(activeTaskPage)
         }
 
     }, [selectedTask])
