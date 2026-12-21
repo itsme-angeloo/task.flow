@@ -12,8 +12,12 @@ export default function TaskPage({subPage}){
     const [ viewTask, setViewTask ] = useState(null);
 
     useEffect(() => {
-        getAllTask().then(setTasks).catch(console.error);
+        handleGetTasks();
     }, []);
+
+    function handleGetTasks(){
+        getAllTask().then(setTasks).catch(console.error);
+    }
 
     useEffect(() => {
         if (!selectedTask) return;
@@ -55,15 +59,17 @@ export default function TaskPage({subPage}){
 
         getTask(editId).then((data) => {
             console.log('getTask returned:', data); 
-            setViewTask(data)
+            setViewTask(data);
         }).catch(console.error);
+
+        handleGetTasks();
     }
 
     return (
         <div className="w-[94%] h-screen pt-4 pr-4 pb-4 flex flex-row gap-4">
             <Navbar tasks={tasks} onTaskDeleted={handleTaskDeleted} onDeleteFailed={handleDeleteFailed} activeTaskPage={activeTaskPage} onSelectPage={setActiveTaskPage} onSelectTask={setSelectedTask}/>
             <main className="w-[80%] h-full bg-[#383737] rounded-xl p-6 flex flex-row justify-center items-center">
-                { activeTaskPage === '' && <p className='text-[#F5F2EF]'>Create or select a new task</p>}
+                { activeTaskPage === '' && <p className='text-[var(--text-muted)]'>Create or select a new task</p>}
                 { activeTaskPage === 'create-task' && <CreateTaskForm onTaskCreated={handleTaskCreated}/> }
                 { activeTaskPage === 'view-task' && <ViewTask viewTaskId={selectedTask} viewTask={viewTask}/> }
                 { activeTaskPage === 'edit-task' && <EditTask editId={selectedTask} onTaskEdited={handleTaskEdited} viewTask={viewTask}/>}

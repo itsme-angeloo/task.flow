@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getAllTask } from '../api/taskApi';
 import { ChevronRight, ChevronLeft, Plus } from 'lucide-react';
 import { formatReadableDate } from '../utils/formatDate';
+import { capitalizeFirstLetter } from '../utils/capitalizeLetter';
 
 export default function TaskTable({activePage, onSelectPage, onSelectSubPage}){
 
@@ -50,8 +51,8 @@ export default function TaskTable({activePage, onSelectPage, onSelectSubPage}){
                             <tr key={task.id} className="text-left p-2 odd:bg-[var(--table-row-alt)] even:bg-[var(--table-row-bg)] hover:bg-[var(--table-row-hover)] hover:text-white">
                                 <td className="px-4 py-4 text-[var(--table-row-text)] border border-[var(--table-divider)]">{task.id}</td>
                                 <td className="px-4 py-4 text-[var(--table-row-text)] border border-[var(--table-divider)] truncate">{task.title}</td>
-                                <td className="px-4 py-4 text-[var(--table-row-text)] border border-[var(--table-divider)]">{task.priority}</td>
-                                <td className="px-4 py-4 text-[#70B8D9] border border-[var(--table-divider)]">{task.status}</td>
+                                <td className="px-4 py-4 text-[var(--table-row-text)] border border-[var(--table-divider)]">{capitalizeFirstLetter(task.priority)}</td>
+                                <td className="px-4 py-4 text-[#70B8D9] border border-[var(--table-divider)]">{capitalizeFirstLetter(task.status)}</td>
                                 <td className={`px-4 py-4 text-[var(--table-row-text-secondary)] border border-[var(--table-divider)] truncate ${task.description === '' ? `italic text-[var(--text-muted)]` : `not-italic`}`}>{task.description === '' ? `No description` : task.description}</td>
                                 <td className={`px-4 py-4 text-[var(--table-row-text-secondary)] border border-[var(--table-divider)] ${task.due_date === 'null' ? `italic` : `not-italic`}`}>{task.due_date === 'null' ? 'Not set' : formatReadableDate(task.due_date)}</td>
                                 <td className={`px-4 py-4 text-[var(--table-row-text-muted)] border border-[var(--table-divider)] truncate ${task.completed_at === null ? `italic` : `not-italic`}`}>{task.completed_at === null ? `Not completed` : formatReadableDate(task.completed_at)}</td>
