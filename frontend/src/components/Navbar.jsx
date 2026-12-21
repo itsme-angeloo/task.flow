@@ -1,26 +1,32 @@
 import { useEffect, useState } from 'react';
 import {getAllTask, deleteTask} from '../api/taskApi.jsx'
+import ConfirmAction from './ConfirmModal.jsx';
 import {File, EllipsisVertical, ArrowDownWideNarrow, Plus, SquarePen, Trash, FilePlusCorner} from 'lucide-react';
 
 export default function Navbar({ tasks, onTaskDeleted, onDeleteFailed, activeTaskPage, onSelectPage, onSelectTask }){
 
     //const [tasks, setTasks] = useState([]);
-    const [numberOfTasks, setNumberOfTasks] = useState(10)
-    const [isOpenAction, setIsOpenAction] = useState(false)
-    const [selectedTask, setSelectedTask] = useState(null);
-    const [activeTask, setActiveTask] = useState(null);
+    const [ numberOfTasks, setNumberOfTasks ] = useState(10)
+    const [ isOpenAction, setIsOpenAction ] = useState(false)
+    const [ selectedTask, setSelectedTask ] = useState(null);
+    const [ activeTask, setActiveTask ] = useState(null);
+    const [ openModal, setOpenModal ] = useState(false);
+    const [ deleteId, setDeleteId ] = useState(null);
 
     const rTasks = [...tasks].reverse()
 
     const visibleTasks = rTasks.slice(0, numberOfTasks)
 
-    /*useEffect(() => {
-        getAllTask().then(setTasks).catch(console.error)
-    }, [])*/
+    function handleConfirm(confirm){
+        if(confirm){
+            handleDelete(deleteId);
+        }
+    }
 
     async function handleDelete(taskId){
         const ok = await deleteTask(taskId)
         onTaskDeleted(taskId);
+        setDeleteId(null);
         
         if(!ok){
             onDeleteFailed();
@@ -74,7 +80,9 @@ export default function Navbar({ tasks, onTaskDeleted, onDeleteFailed, activeTas
                                         Edit
                                     </p>
                                     <p onClick={() => {
-                                        handleDelete(task.id);
+                                        setOpenModal(true)
+                                        setDeleteId(task.id)
+                                        //handleDelete(task.id);
                                         setIsOpenAction(false)
                                         }} className='w-full py-1 pl-2 pr-15 hover:bg-[var(--btn-danger-bg)] rounded-sm hover:cursor-pointer flex flex-row items-center gap-1'>
                                         <Trash className="w-4 h-4" />
@@ -97,6 +105,8 @@ export default function Navbar({ tasks, onTaskDeleted, onDeleteFailed, activeTas
                 setActiveTask(null)
             } }
             type="button" className="w-full h-auto p-2 mb-4 bg-[var(--btn-primary-bg)] text-sm text-[var(--text-primary)] rounded-md flex flex row justify-center items-center gap-2 hover:cursor-pointer hover:bg-[var(--btn-primary-hover)]">{<FilePlusCorner className='w-4 h-4' />}</button>
+
+            {openModal === true && <ConfirmAction type={'delete-task'} onConfirm={handleConfirm} isModalOpen={setOpenModal}/>}
         </div>
     )
 }

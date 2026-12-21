@@ -1,20 +1,23 @@
 import {useState, useEffect} from 'react';
-import {updateTask} from '../api/taskApi'
-import {Save, CircleMinus} from 'lucide-react'
+import {updateTask} from '../api/taskApi';
+import ConfirmAction from './ConfirmModal';
+import {Save, CircleMinus} from 'lucide-react';
 
 export default function EditTask({editId, onTaskEdited, viewTask}){
     if(!viewTask){
         return <p>Loading...</p>
     }
 
-    const [title, setTitle] = useState(viewTask.title);
-    const [priority, setPriority] = useState(viewTask.priority);
-    const [status, setStatus] = useState(viewTask.status);
-    const [description, setDescription] = useState(viewTask.description);
-    const [dueDate, setDueDate] = useState(viewTask.due_date);
+    const [ title, setTitle ] = useState(viewTask.title);
+    const [ priority, setPriority] = useState(viewTask.priority);
+    const [ status, setStatus ] = useState(viewTask.status);
+    const [ description, setDescription ] = useState(viewTask.description);
+    const [ dueDate, setDueDate ] = useState(viewTask.due_date);
     const [ error, setError ] = useState('');
     const [ success, setSuccess ] = useState('');
     const [ isSaving, setIsSaving ] = useState(false);
+
+    const [ openModal, setOpenModal ] = useState(false);
 
     useEffect(() => {
         if (viewTask?.title !== undefined) {
@@ -39,8 +42,13 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
 
     },[viewTask])
 
-    async function handleSave(e){
-        e.preventDefault();
+    function handleConfirm(confirm){
+        if(confirm){
+            handleSave();
+        }
+    }
+
+    async function handleSave(){
         setError('');
         setIsSaving(true);
 
@@ -61,8 +69,19 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
 
     }
 
+    function resetChanges(){
+        setTitle(viewTask.title);
+        setDescription(viewTask.description);
+        setStatus(viewTask.status);
+        setPriority(viewTask.priority);
+        setDueDate(viewTask.due_date);
+    }
+
     return(
-        <form onSubmit={handleSave} className='w-full h-full text-[var(--text-primary)] flex flex-col gap-4'>
+        <form onSubmit={(e) => {
+            e.preventDefault();
+            setOpenModal(true)
+            }} className='w-full h-full text-[var(--text-primary)] flex flex-col gap-4'>
             <h1 className="text-[var(--text-primary)] text-[30px] font-bold px-3">Edit Task</h1>
             <div className='w-full h-auto text-sm px-3 py-4 grid grid-cols-4 gap-4'>
                 <div className='flex flex-col gap-1'>
@@ -110,7 +129,7 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
                 <textarea name="description" id="description" className="w-full h-50 p-3 bg-[var(--input-bg)] text-[var(--text-primary)] border border-[var(--input-border)] rounded-md hover:border-[var(--input-border-hover)] focus:border-[var(--input-border-focus)] focus:outline-none resize-none" value={description} onChange={(e) => setDescription(e.target.value)}></textarea>
             </div>
             <section className="w-full h-auto p-2 flex flex-row gap-4 justify-end items-end">
-                <button type="button" className="text-[var(--btn-primary-text)] bg-transparent px-6 py-2  border border-[var(--border-default)] rounded-md hover:cursor-pointer hover:bg-[var(--btn-secondary-hover)] flex flex-row justify-center items-center gap-2">
+                <button onClick={() => resetChanges()} type="button" className="text-[var(--btn-primary-text)] bg-transparent px-6 py-2  border border-[var(--border-default)] rounded-md hover:cursor-pointer hover:bg-[var(--btn-secondary-hover)] flex flex-row justify-center items-center gap-2">
                     <CircleMinus className='w-4 h-4'/>
                     Reset All
                 </button>
@@ -123,6 +142,7 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
             </section>
             { error && <p className="text-[#D5A45F]">{error}</p>}
             { success && <p className="text-[#78A889]">{success}</p>}
+            { openModal === true && <ConfirmAction type={'save-edit'} onConfirm={handleConfirm} isModalOpen={setOpenModal}/>}
         </form>
     )
 }
