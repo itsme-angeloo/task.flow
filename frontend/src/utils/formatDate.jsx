@@ -11,3 +11,13 @@ export function formatReadableDate(dateInput){
         year: 'numeric'
     }).format(date);
 }
+
+export function isOverDue(dateStr){
+    if(!dateStr) return false;
+
+    const due = new Date(`${dateStr}T00:00:00`);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return due < today;
+}

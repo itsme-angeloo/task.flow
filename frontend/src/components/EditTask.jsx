@@ -1,18 +1,14 @@
-import {useState, useEffect} from 'react';
-import {updateTask} from '../api/taskApi';
+import { useState, useEffect } from 'react';
+import { updateTask } from '../api/taskApi';
 import ConfirmAction from './ConfirmModal';
-import {Save, CircleMinus} from 'lucide-react';
+import { Save, CircleMinus } from 'lucide-react';
 
-export default function EditTask({editId, onTaskEdited, viewTask}){
-    if(!viewTask){
-        return <p>Loading...</p>
-    }
-
-    const [ title, setTitle ] = useState(viewTask.title);
-    const [ priority, setPriority] = useState(viewTask.priority);
-    const [ status, setStatus ] = useState(viewTask.status);
-    const [ description, setDescription ] = useState(viewTask.description);
-    const [ dueDate, setDueDate ] = useState(viewTask.due_date);
+export default function EditTask({ editId, onTaskEdited, viewTask }){
+    const [ title, setTitle ] = useState(viewTask?.title || '');
+    const [ priority, setPriority] = useState(viewTask?.priority || '');
+    const [ status, setStatus ] = useState(viewTask?.status || '');
+    const [ description, setDescription ] = useState(viewTask?.description || '');
+    const [ due_date, setDueDate ] = useState(viewTask?.due_date || '');
     const [ error, setError ] = useState('');
     const [ success, setSuccess ] = useState('');
     const [ isSaving, setIsSaving ] = useState(false);
@@ -20,27 +16,33 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
     const [ openModal, setOpenModal ] = useState(false);
 
     useEffect(() => {
+        if(!viewTask) return;
+
         if (viewTask?.title !== undefined) {
-            setTitle(viewTask.title);
+            setTitle(viewTask.title || '');
         }
 
         if (viewTask?.status !== undefined) {
-            setStatus(viewTask.status);
+            setStatus(viewTask.status || '');
         }
 
         if (viewTask?.priority !== undefined) {
-            setPriority(viewTask.priority);
+            setPriority(viewTask.priority || '');
         }
 
         if (viewTask?.description !== undefined) {
-            setDescription(viewTask.description);
+            setDescription(viewTask.description || '');
         }
 
         if (viewTask?.due_date !== undefined) {
-            setDueDate(viewTask.due_date);
+            setDueDate(viewTask.due_date || '');
         }
 
     },[viewTask])
+
+    if(!viewTask){
+        return <p>Loading...</p>
+    }
 
     function handleConfirm(confirm){
         if(confirm){
@@ -53,8 +55,7 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
         setIsSaving(true);
 
         try{
-            const info = updateTask(editId, {title, priority, status, description, dueDate});
-            console.log(info)
+            const info = updateTask(editId, {title, priority, status, description, due_date});
             onTaskEdited(editId);
 
             setSuccess('Task updated successfully!');
@@ -103,13 +104,13 @@ export default function EditTask({editId, onTaskEdited, viewTask}){
                 <div className='flex flex-col gap-1'>
                     <label htmlFor="status" className="text-sm text-[var(--text-secondary)]">Status</label>
                     <select className="w-full h-10 px-3 bg-[var(--input-bg)] text-[var(--text-primary)] border border-[var(--input-border)] rounded-md hover:border-[var(--input-border-hover)] focus:border-[var(--input-border-focus)] focus:outline-none" defaultValue={status} onChange={(e) => setStatus(e.target.value)}>
-                        <option value="low">Pending</option>
-                        <option value="medium">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
                     </select>
                 </div>
                 <div className='flex flex-col gap-1'>
                     <label htmlFor="due_date" className="text-sm text-[var(--text-secondary)]">Due Date</label>
-                    <input type="date" className="w-full h-10 px-3 bg-[var(--input-bg)] text-[var(--text-primary)] border border-[var(--input-border)] rounded-md hover:border-[var(--input-border-hover)] focus:border-[var(--input-border-focus)]" value={dueDate == 'null' ? '' : dueDate} onChange={(e) => setDueDate(e.target.value)}/>
+                    <input type="date" className="w-full h-10 px-3 bg-[var(--input-bg)] text-[var(--text-primary)] border border-[var(--input-border)] rounded-md hover:border-[var(--input-border-hover)] focus:border-[var(--input-border-focus)]" value={due_date == 'null' ? '' : due_date} onChange={(e) => setDueDate(e.target.value)}/>
                 </div>
                 <div className='flex flex-col gap-1'>
                     <label htmlFor="completed_at" className="text-sm text-[var(--text-secondary)]">Date Completed</label>

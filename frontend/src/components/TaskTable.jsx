@@ -4,7 +4,7 @@ import { ChevronRight, ChevronLeft, Plus } from 'lucide-react';
 import { formatReadableDate } from '../utils/formatDate';
 import { capitalizeFirstLetter } from '../utils/capitalizeLetter';
 
-export default function TaskTable({activePage, onSelectPage, onSelectSubPage}){
+export default function TaskTable({ activePage, onSelectPage, onSelectSubPage }){
 
     const [ tasks, setTasks ] = useState([]);
     const [ currentPage, setCurrentPage ] = useState(1);
@@ -20,7 +20,7 @@ export default function TaskTable({activePage, onSelectPage, onSelectSubPage}){
     }, []);
 
     return (
-        <div className="w-full h-full overflow-scroll flex flex-col gap-4">
+        <div className="w-full h-full flex flex-col gap-4">
             <div className='w-full h-auto flex flex-row justify-between items-center'>
                 <input className='w-[20%] px-4 py-2 bg-[var(--input-bg)] text-[var(--input-text)] rounded-md border border-[var(--input-border)] hover:border-[var(--input-border-hover)] focus:border-[var(--input-border-focus)] focus:outline-none' type="text" placeholder='Search tasks'/>
                 
