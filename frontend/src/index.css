@@ -24,6 +24,11 @@
   --accent-pressed: #529CBD;
   --accent-subtle: #293D48;
 
+  /* HEATMAP */
+  --heatmap-completed: #2563EB;
+  --heatmap-pending: #60A5FA;
+  --heatmap-no-activity: #2564eb2c;
+
   /* BORDERS */
   --border-default: #494545;
   --border-subtle: #3E3B3B;

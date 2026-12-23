@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import TaskTable from '../components/TaskTable';
 import KpiCard from '../components/KpiCard';
+import TaskActivityHeatmap from '../components/TaskActivityHeatmap';
 
 export default function Dashboard({activePage, onSelectPage, onSelectSubPage}){
 
@@ -19,10 +20,12 @@ export default function Dashboard({activePage, onSelectPage, onSelectSubPage}){
                     <header>
                         <h1 className="text-[var(--text-primary)] text-[30px] font-bold">Dashboard</h1>
                     </header>
-                    <KpiCard />
-                    <div className='w-full h-50 p-2 bg-[var(--bg-card)] rounded-md'>
-                        <h1>HeatMap</h1>
+
+                    <div className='w-full h-auto flex flex-row gap-4'>
+                        <TaskActivityHeatmap />
+                        <KpiCard />
                     </div>
+                   
                     <TaskTable activePage={activePage} onSelectPage={setMainPage} onSelectSubPage={setSubPage}/>
                 </div>
             </main>

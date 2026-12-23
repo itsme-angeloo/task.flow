@@ -10,7 +10,7 @@ export default function KpiCard(){
     }, []);
 
     return (
-        <div className="w-full h-auto text-[var(--text-primary)] grid grid-cols-4 gap-4">
+        <div className="w-full h-auto text-[var(--text-primary)] grid grid-cols-2 gap-4">
             <div className="w-full h-auto bg-[var(--bg-card)] rounded-md border border-[var(--border-default)] p-4 flex flex-col gap-2">
                 <p className="text-[var(--text-secondary)] text-sm">Total Task</p>
                 <h1 className="text-5xl font-semibold">{tasks.length}</h1>
