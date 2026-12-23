@@ -5,41 +5,6 @@ const db = require("../db")
 const dateRegex = /^\d{4}-\d{2}-\d{2}$/
 const allowedPriority = ["low", "medium", "high"];
 const allowedStatus = ["pending", "completed"];
-/*
- * POST /api/tasks
- * Creates a new task in SQLite.
- *
- * 1. REQUEST BODY (JSON)
- *    - title (string, required): 1-100 chars after .trim()
- *    - description (string | null, optional): default null, max 1000 chars
- *    - priority (string, optional): default 'medium', allowed: 'low' | 'medium' | 'high'
- *    - status (string, optional): default 'pending', allowed: 'pending' | 'completed'
- *    - due_date (string | null, optional): default null, format 'YYYY-MM-DD'
- *
- * 2. VALIDATION CHECKLIST (Return 400 { error: "..." } on failure)
- *    [ ] title: is a string AND trimmed length is between 1 and 100
- *    [ ] description: undefined/null OR (is a string AND length <= 1000)
- *    [ ] priority: undefined OR in ['low', 'medium', 'high'] (fallback: 'medium')
- *    [ ] status: undefined OR in ['pending', 'completed'] (fallback: 'pending')
- *    [ ] due_date: undefined/null/'' OR valid 'YYYY-MM-DD' calendar date (fallback: null)
- *
- * 3. DATABASE STEP
- *    [ ] INSERT INTO tasks (title, description, priority, status, due_date) VALUES (?, ?, ?, ?, ?)
- *    [ ] Fetch the newly inserted row using lastInsertRowid
- *
- * 4. RESPONSES
- *    - 201 Created: { task: { id, title, description, priority, status, due_date, ... } }
- *    - 400 Bad Request: { error: "Validation error message" }
- *    - 500 Internal Server Error: { error: "Database error message" }
- * 
-    router.post('/tasks', (req, res) => {
-    // TODO: 1. Extract fields from req.body
-    // TODO: 2. Validate fields & apply defaults
-    // TODO: 3. Insert into SQLite & fetch created task
-    // TODO: 4. Return 201 with { task }
-    });
-
-*/
 
 router.patch('/tasks/:id', (req, res) => {
     const id = Number(req.params.id);
@@ -78,6 +43,10 @@ function updateTask(id, body){
         if(body[field] !== undefined){
             updates.push(`${field} = ?`);
             values.push(body[field]);
+
+            if(body['status'] === 'completed'){
+                updates.push(`completed_at = datetime('now')`);
+            }
         }
     } 
 
@@ -85,7 +54,8 @@ function updateTask(id, body){
         return {changes: 0};
     }
 
-    updates.push(`updated_at= datetime('now')`);
+
+    updates.push(`updated_at = datetime('now')`);
     values.push(id);
 
     return db.prepare(`UPDATE tasks SET ${updates.join(', ')} WHERE id = ?`).run(...values);
