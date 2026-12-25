@@ -45,7 +45,7 @@ export default function TaskTable({ activePage, onSelectPage, onSelectSubPage })
                     {
                         tasks.length === 0 ? (
                             <tr className="text-center border border-[#454242]">
-                                <td colSpan={9} className="p-4">No tasks yet.</td>
+                                <td colSpan={9} className="text-[var(--text-muted)] p-4">No tasks yet.</td>
                             </tr>) :
                         currentTasks.map((task) => (
                             <tr key={task.id} className="text-left p-2 odd:bg-[var(--table-row-alt)] even:bg-[var(--table-row-bg)] hover:bg-[var(--table-row-hover)] hover:text-white">
@@ -68,7 +68,7 @@ export default function TaskTable({ activePage, onSelectPage, onSelectSubPage })
             <div className='w-full h-auto p-2 flex flex-row justify-end items-center gap-4 text-[#C4BFBB]'>
                 <button onClick={() => setCurrentPage((prev) => prev - 1)} disabled={currentPage === 1} className={`text-sm text-[var(--btn-primary-text)]  px-6 py-2 rounded-md hover:cursor-pointer ${currentPage === 1 ? `bg-[var(--btn-secondary-bg)] hover:bg-[var(--btn-secondary-hover)]` : `bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)]`}`}>{<ChevronLeft />}</button>
                 <span className='text-sm'> Page {currentPage} of {totalPages} </span>
-                <button onClick={() => setCurrentPage((prev) => prev + 1)} disabled={currentPage === totalPages} className={`text-sm text-[var(--btn-primary-text)] px-6 py-2 rounded-md hover:cursor-pointer ${currentPage === totalPages ? `bg-[var(--btn-secondary-bg)] hover:bg-[var(--btn-secondary-hover)]` : `bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)]`}`}>{<ChevronRight />}</button>
+                <button onClick={() => setCurrentPage((prev) => prev + 1)} disabled={currentPage === totalPages || currentPage !== 0} className={`text-sm text-[var(--btn-primary-text)] px-6 py-2 rounded-md hover:cursor-pointer ${(currentPage === totalPages || currentPage !== 0) ? `bg-[var(--btn-secondary-bg)] hover:bg-[var(--btn-secondary-hover)]` : `bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)]`}`}>{<ChevronRight />}</button>
             </div>
         </div>
     )
